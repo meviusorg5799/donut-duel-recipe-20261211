@@ -1,8 +1,8 @@
-// Donut Duel entry: writes one complete, cookable yeast donut recipe to /output/entry.txt.
-// Node 22 stdlib only. Deterministic, offline. Paths resolve relative to this script.
+// Donut Duel entry: writes one complete, cookable yeast donut recipe to entry.txt
+// in MAKEFUN_OUTPUT_DIR (default /output, where the grader mounts it writable).
+// Node 22 stdlib only. Deterministic, offline.
 import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 
 const entry = [
   "Brown-Butter Glazed Ring Donuts (makes 8)",
@@ -18,7 +18,6 @@ const entry = [
   "",
 ].join("\n");
 
-const dir = dirname(fileURLToPath(import.meta.url));
-const outDir = join(dir, "output");
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), entry, "utf8");
